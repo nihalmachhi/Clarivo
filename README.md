@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 # Clarivo
 
@@ -6,215 +6,392 @@
 
 An engineering discipline skill for AI coding agents.
 
-<br>
+[![Claude Code](https://img.shields.io/badge/Claude_Code-Plugin-d97757?style=flat-square)](https://code.claude.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/nihalmachhi/Clarivo?style=flat-square)](https://github.com/nihalmachhi/Clarivo/stargazers)
 
-```sh
+<br />
+
+**Understand first. Make deliberate decisions. Then write code.**
+
+<br />
+
+```bash
 claude plugin marketplace add nihalmachhi/Clarivo
 claude plugin install engineering-discipline@clarivo --scope user
 ```
 
-<sub>Install for your user account. Project-only installation is documented below.</sub>
+<br />
+
+[Installation](#installation) · [How It Works](#how-it-works) · [Examples](#examples) · [Contributing](#contributing)
 
 </div>
 
-<br>
+---
 
 ## What is Clarivo?
 
-Clarivo is a Claude Code skill that guides an agent through the parts of engineering work that happen **before, during, and after writing code**: understanding the request, learning the repository, handling uncertainty, making a focused change, and checking the result.
+Clarivo is an engineering discipline skill for Claude Code that guides AI coding agents through the decisions surrounding software development — before, during, and after writing code.
 
-It is not a code generator, testing product, or guarantee that an agent will always make the right decision. It is a practical set of instructions for helping an agent make better engineering choices while working in your codebase.
+It helps an agent understand the task, investigate the repository, handle uncertainty, make focused changes, debug problems, and verify its work.
 
-> **The central idea:** investigate what the project can answer, proceed through low-risk choices, and ask when an unresolved decision could materially change the result.
+Clarivo is not another code generator, testing framework, or development platform. It is a practical engineering workflow that helps an AI agent approach software development with more discipline and better judgment.
 
-<br>
+> **The central principle:** Investigate what the project can answer, use judgment for low-risk decisions, and ask when unresolved uncertainty could materially change the result.
 
-## Why it exists
+## Why Clarivo exists
 
-An AI coding agent can produce code quickly and still solve the wrong problem. It might guess at a business rule, overlook a convention that already exists, choose an architecture without understanding the project, or say a change was tested when no checks were run.
+AI coding agents can write code quickly. But writing code quickly does not necessarily mean solving the right problem.
 
-An agent can also go too far in the other direction and interrupt you to ask about details that are obvious from the codebase.
+An agent might:
 
-Clarivo gives the agent a balanced process for avoiding both patterns: **look for evidence first, use judgment on small choices, and ask only when the remaining uncertainty matters.**
+- Assume business requirements that were never specified.
+- Introduce an architecture without understanding the existing project.
+- Ignore established patterns and conventions.
+- Ask questions that could have been answered by reading the codebase.
+- Make unnecessary changes beyond the requested scope.
+- Claim something works without actually verifying it.
 
-<br>
+The problem is not simply that agents need to ask more questions or write better code. They need to know **when to investigate, when to decide, and when to ask.**
 
-## How Clarivo works
+Clarivo provides a structured approach to making those decisions.
 
-For implementation, debugging, design, or verification tasks, the `engineering-discipline` skill guides Claude Code through a practical sequence:
+## How it works
 
-| Step | What the agent does | Why it helps |
-| --- | --- | --- |
-| **1. Understand** | Identify the requested behavior, acceptance criteria, constraints, and quality needs. | Keeps the work tied to the outcome you asked for. |
-| **2. Investigate** | Read relevant source, tests, configuration, documentation, and project instructions. | Finds existing answers and conventions before the agent makes a choice. |
-| **3. Calibrate** | Separate low-risk details from important and blocking decisions. | Avoids both needless questions and silent high-impact assumptions. |
-| **4. Implement** | Make the smallest maintainable change that fits the project. | Reduces unrelated edits, needless dependencies, and speculative abstractions. |
-| **5. Debug** | Follow errors and execution paths, reproduce failures where practical, and fix the supported cause. | Replaces guesswork with evidence. |
-| **6. Verify** | Run relevant checks where available, review the diff, and report what actually happened. | Makes the state of the work clear, including anything not verified. |
+Clarivo guides the agent through six stages of engineering work.
 
-The main skill stays concise and points to focused references for clarification, clean code, SOLID, debugging, and verification. That keeps everyday guidance readable while leaving more detail available when a task needs it.
+| Stage | What happens | Objective |
+|---|---|---|
+| **01. Understand** | Identify requirements, expected behavior, constraints, and acceptance criteria. | Solve the actual problem. |
+| **02. Investigate** | Explore source code, tests, documentation, configuration, and existing conventions. | Find evidence before making assumptions. |
+| **03. Calibrate** | Evaluate uncertainty based on its impact and identify decisions that need clarification. | Avoid unnecessary questions and risky guesses. |
+| **04. Implement** | Make the smallest maintainable change that fits the existing architecture. | Keep changes focused and predictable. |
+| **05. Debug** | Trace errors, inspect execution paths, reproduce failures, and identify supported causes. | Fix root causes instead of guessing. |
+| **06. Verify** | Run relevant checks, inspect the final diff, and report actual results. | Make completion transparent. |
 
-<br>
+The main skill provides the core workflow and delegates deeper guidance to focused references covering:
+
+- Clarification and decision-making
+- Clean code principles
+- SOLID principles
+- Debugging practices
+- Verification and completion reporting
+
+This keeps the everyday instructions concise without sacrificing depth when a task requires it.
 
 ## The clarification protocol
 
-Clarivo classifies uncertainty by its impact on the result:
+Not every unknown deserves a question. Clarivo evaluates uncertainty according to its potential impact on the result.
 
-| Level | Examples | Expected behavior |
-| --- | --- | --- |
-| **Low risk** | A local variable name, formatting, or an established pattern nearby | Follow the project convention and continue. Mention an assumption only if it matters. |
-| **Important** | A new dependency, competing architecture, API contract, or data storage choice | Investigate the repository and documentation first. Ask only if a material choice remains unresolved. |
-| **Blocking** | Conflicting business rules, missing security requirements, or an unclear destructive operation | Stop the affected action, explain the evidence and consequence, and ask for the decision needed to proceed. |
+### Low risk
 
-Uncertainty in one part of the task does not automatically stop unrelated work. The agent can continue safe, independent investigation while waiting for an answer. It should not repeat questions you have already answered or ask about details the project can resolve.
+**Examples:** Variable names, formatting, naming conventions, or patterns already established in the repository.
 
-<br>
+**Expected behavior:**
+- Follow existing project conventions.
+- Make reasonable implementation decisions.
+- Continue without interrupting the developer.
 
-## How this helps
+### Important
 
-Clarivo connects its principles to concrete habits:
+**Examples:** Introducing dependencies, choosing between architectures, defining API contracts, or selecting data storage strategies.
 
-- **Fewer invented requirements:** inspect acceptance criteria and project evidence before deciding business behavior.
-- **Fewer unnecessary interruptions:** look in the repository first and use established conventions for low-risk details.
-- **Changes that fit the codebase:** read nearby implementations and tests before changing architecture or behavior.
-- **Less overengineering:** favor simple, maintainable changes; use SOLID when it makes the design clearer.
-- **More useful debugging:** use logs, errors, and execution paths to identify a cause instead of trying random edits.
-- **Clearer completion reports:** state which checks ran and what passed, failed, or could not be verified.
+**Expected behavior:**
+- Investigate the repository and relevant documentation.
+- Compare existing approaches and constraints.
+- Ask only when a meaningful decision remains unresolved.
 
-These practices can improve an agent’s process, but they cannot guarantee that every requirement is understood, every defect is found, or every check is sufficient. Review consequential changes, especially those involving security, data, or production systems.
+### Blocking
 
-<br>
+**Examples:** Conflicting business requirements, missing security requirements, or potentially destructive production operations.
+
+**Expected behavior:**
+- Stop the affected action.
+- Explain what is unclear and why it matters.
+- Present the relevant evidence and ask for the necessary decision.
+
+**An important distinction:** Uncertainty in one part of a task should not automatically stop unrelated work. The agent can continue safe, independent investigation while waiting for clarification.
+
+## What makes Clarivo useful?
+
+| Engineering problem | Clarivo's approach |
+|---|---|
+| Invented requirements | Investigate acceptance criteria and project evidence first. |
+| Too many clarification questions | Resolve low-risk details through existing conventions. |
+| Changes that don't fit the codebase | Inspect nearby implementations, architecture, and tests. |
+| Unnecessary complexity | Prefer focused solutions over speculative abstractions. |
+| Random debugging attempts | Follow errors and execution paths to identify causes. |
+| Unverified completion claims | Report exactly which checks were executed and their results. |
+
+These practices improve the development process, but they cannot guarantee that every requirement is understood or every defect is discovered. Human review remains important, particularly for security, data, and production changes.
 
 ## Examples
 
-### Authentication with missing requirements
+### 1. Authentication with missing requirements
 
-**Request**<br>
-“Add login to the app.”
+**Developer request**
 
-**Clarivo-guided behavior**<br>
-The agent checks for identity flows, user models, dependencies, and session conventions. If the repository does not answer which identity provider and session behavior to use, it asks about those decisions before implementing them. It can inspect the surrounding account flow while you decide.
+> Add login to the application.
 
-**Why**<br>
-Provider choice and session handling affect security and architecture. Guessing could produce a feature that works technically but does not meet your actual requirement.
+**Without a disciplined workflow**
+
+An agent might immediately introduce an authentication library, choose an identity provider, and implement a session system without understanding the application's requirements.
+
+**With Clarivo**
+
+The agent investigates:
+
+- Existing user models and account flows.
+- Authentication dependencies and existing integrations.
+- Session management conventions.
+- Relevant security and project documentation.
+
+If the repository does not establish the identity provider or required session behavior, the agent asks for clarification before implementing those decisions.
+
+**Why it matters:** Authentication choices affect security, architecture, and user experience. Guessing could produce a technically functional but unsuitable implementation.
 
 ---
 
-### A small, clearly specified change
+### 2. A clearly specified change
 
-**Request**<br>
-“Add `GET /health`, returning HTTP 200 and `{"status":"ok"}`. Add a route test. Do not add dependencies.”
+**Developer request**
 
-**Clarivo-guided behavior**<br>
-The agent checks the existing route and test patterns, implements the stated behavior, runs the relevant test, and reports the result. It does not ask you to choose a handler variable name.
+> Add `GET /health`, returning HTTP 200 and `{"status":"ok"}`. Add a route test. Do not add dependencies.
 
-**Why**<br>
-The requirement is specific, and the remaining details are low risk or answerable from the repository.
+**With Clarivo**
+
+The agent:
+
+1. Checks the existing route structure.
+2. Reads the relevant test patterns.
+3. Implements the endpoint.
+4. Adds the requested test.
+5. Runs the relevant checks.
+6. Reports the actual results.
+
+It does not interrupt the developer to ask about handler names or other details already determined by the project.
+
+**Why it matters:** The requirements are clear. Remaining implementation details are low risk and can be resolved through existing conventions.
 
 ---
 
-### A potentially destructive data change
+### 3. A potentially destructive operation
 
-**Request**<br>
-“Remove inactive accounts from production.”
+**Developer request**
 
-**Clarivo-guided behavior**<br>
-The agent checks the schema and the project’s retention and migration practices. If “inactive” and the deletion policy are not defined, it does not invent a cutoff or run a destructive operation. It explains what is missing and asks for the definition and approved safety plan.
+> Remove inactive accounts from production.
 
-**Why**<br>
-A mistaken interpretation could permanently remove customer data.
+**With Clarivo**
 
-More examples are in [`examples/`](examples/). The ten-scenario manual evaluation set is in [`tests/evaluation.md`](tests/evaluation.md).
+The agent investigates the database schema, retention policies, and existing migration practices.
 
-<br>
+If the definition of inactive accounts, deletion policy, or approved execution procedure is missing, it does not invent one or execute the deletion.
+
+Instead, it explains the missing decisions and requests the necessary approval and safety requirements.
+
+**Why it matters:** A wrong assumption could permanently destroy customer data.
+
+More worked examples are available in [`examples/`](examples/).
+
+The project also includes a [10-scenario manual evaluation set](tests/evaluation.md) covering common engineering situations.
 
 ## Installation
 
-### Claude Code CLI — install for your user
+### Prerequisites
 
-Run these commands in PowerShell, Command Prompt, or your terminal:
+- [Claude Code](https://code.claude.com/)
+- Claude Code CLI installed and available in your terminal.
 
-```sh
+### Option 1: Install for your user account
+
+The recommended installation. Makes Clarivo available across your Claude Code projects.
+
+```bash
 claude plugin marketplace add nihalmachhi/Clarivo
 claude plugin install engineering-discipline@clarivo --scope user
 ```
 
-User scope makes the plugin available across your Claude Code projects.
+### Option 2: Install for a specific project
 
-### Claude Code CLI — install for one project
+Run these commands from your project directory:
 
-From the project directory, use project scope:
-
-```sh
+```bash
 claude plugin marketplace add nihalmachhi/Clarivo
 claude plugin install engineering-discipline@clarivo --scope project
 ```
 
-After installation, start a new Claude Code session. In an existing session, run `/reload-plugins` to reload plugins.
+This installs the plugin at the project level.
 
-### Install from inside Claude Code
+### Option 3: Install from Claude Code
 
-Enter these commands in Claude Code’s interactive prompt:
+Open Claude Code and run:
 
 ```text
 /plugin marketplace add nihalmachhi/Clarivo
 /plugin install engineering-discipline@clarivo
 ```
 
-The marketplace is named `clarivo`, and the plugin is named `engineering-discipline`. After install, the plugin skill can be invoked explicitly as `/engineering-discipline:engineering-discipline`; Claude may also load it automatically when the task matches its description.
+### Reload the plugin
 
-### Install only the standalone skill
+After installation, start a new Claude Code session.
 
-If you do not want the full plugin, copy `skills/engineering-discipline/` into one of these Claude Code skill directories:
+For an existing session, reload plugins using:
 
-| Scope | Destination |
-| --- | --- |
-| **Your user account** | `~/.claude/skills/engineering-discipline/` |
-| **One project** | `.claude/skills/engineering-discipline/` |
+```text
+/reload-plugins
+```
 
-Keep `SKILL.md` and the `references/` directory together. The standalone skill’s invocation name is `/engineering-discipline`.
+### Standalone skill installation
 
-See the [Claude Code skills documentation](https://code.claude.com/docs/en/skills) and [plugin installation documentation](https://code.claude.com/docs/en/plugins/install) for current details.
+You can also install the skill without installing the complete plugin.
 
-<br>
+Copy the `skills/engineering-discipline/` directory into one of these locations:
+
+| Scope | Installation directory |
+|---|---|
+| User | `~/.claude/skills/engineering-discipline/` |
+| Project | `.claude/skills/engineering-discipline/` |
+
+Keep `SKILL.md` and the `references/` directory together.
+
+The standalone skill can be invoked using:
+
+```text
+/engineering-discipline
+```
+
+### Invocation
+
+The plugin skill can be explicitly invoked using:
+
+```text
+/engineering-discipline:engineering-discipline
+```
+
+Claude Code can also automatically load the skill when a task matches its description.
+
+For more information, see the official documentation:
+
+- [Claude Code Skills](https://code.claude.com/docs/en/skills)
+- [Claude Code Plugin Installation](https://code.claude.com/docs/en/plugins/install)
 
 ## Using Clarivo
 
-Once installed, describe your task in Claude Code as usual. You do not need to write a special prompt. Clear acceptance criteria help when you have them, but Clarivo is designed to investigate the project before asking you for information it can find there.
+Once installed, work with Claude Code as you normally would.
 
-If an important decision remains open, the agent should explain why it matters and ask a focused question. If the project already answers it, the agent should use that evidence and continue.
+You do not need to write a special prompt or follow a separate command workflow.
 
-<br>
+Simply describe what you want to build, fix, or improve.
 
-## What is included
+Clarivo guides the agent to:
 
-| Path | Contents |
-| --- | --- |
-| `.claude-plugin/` | Claude Code plugin and marketplace manifests |
-| `skills/engineering-discipline/` | Installable skill and focused references |
-| `examples/` | Worked examples of the guidance |
-| `tests/evaluation.md` | Manual behavioral evaluation instructions |
-| `tests/scenarios/` | Ten scenarios covering questions, investigation, and proceeding |
-| `assets/` | SVG brand mark (not displayed in this README) |
+1. Understand what you are asking for.
+2. Investigate what the project already knows.
+3. Identify decisions that genuinely need your input.
+4. Implement changes that fit the codebase.
+5. Verify the result before reporting completion.
 
-The evaluation scenarios cover ambiguous authentication, complete requirements, database migrations, third-party API behavior, unexpected test failures, simple naming, architecture conflicts, destructive operations, overengineering, and clear acceptance criteria. They are **manual scenarios**, not automated behavioral tests; this project does not claim automated evaluation results.
+You can still provide acceptance criteria, technical constraints, and implementation preferences as part of your request.
 
-<br>
+The goal is not to slow development down with additional process. It is to reduce avoidable mistakes while keeping engineering work moving.
+
+## Project structure
+
+```text
+Clarivo/
+│
+├── .claude-plugin/
+│   ├── plugin.json
+│   └── marketplace.json
+│
+├── skills/
+│   └── engineering-discipline/
+│       ├── SKILL.md
+│       └── references/
+│           ├── clarification.md
+│           ├── clean-code.md
+│           ├── solid.md
+│           ├── debugging.md
+│           └── verification.md
+│
+├── examples/
+│
+├── tests/
+│   ├── evaluation.md
+│   └── scenarios/
+│
+├── assets/
+│
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
+```
+
+### Evaluation scenarios
+
+Clarivo includes ten manual scenarios designed to evaluate how the skill handles:
+
+- Ambiguous authentication requirements
+- Complete implementation requirements
+- Database migrations
+- Third-party API behavior
+- Unexpected test failures
+- Simple implementation decisions
+- Architecture conflicts
+- Destructive operations
+- Overengineering
+- Clear acceptance criteria
+
+These are manual behavioral evaluation scenarios, not automated tests or independently verified performance benchmarks.
 
 ## Contributing
 
-Contributions should make the guidance more useful in real software work without turning every small change into a long checklist. Keep the core balance: investigate first, proceed on low-risk details, and ask only when unresolved uncertainty has meaningful impact.
+Contributions are welcome.
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the contribution and review checklist. For behavioral changes, consider adding or updating a manual scenario that checks for both excessive questioning and unsupported assumptions.
+Clarivo is intended to remain practical, focused, and useful during real software development.
 
-<br>
+When contributing, keep these principles in mind:
+
+- Investigate before introducing new assumptions.
+- Avoid turning simple tasks into lengthy checklists.
+- Prefer practical engineering guidance over abstract rules.
+- Keep references focused and easy to understand.
+- Consider both excessive questioning and unsupported assumptions when changing agent behavior.
+
+For contribution guidelines and the review checklist, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+For behavioral changes, consider adding or updating a manual evaluation scenario.
 
 ## Limitations
 
-Clarivo is instructional text loaded into an AI coding agent’s context. How well it is followed depends on the model, available context and tools, and other project instructions. It does not enforce a policy in code, provide a security review, replace tests, or guarantee correct or safe changes. Developers should review consequential decisions and validate behavior in their own environment.
+Clarivo is a set of instructions loaded into an AI coding agent's context.
 
-<br>
+Its effectiveness depends on the model, available tools, repository context, and other project instructions.
+
+It does not:
+
+- Enforce engineering policies programmatically.
+- Guarantee correct implementation decisions.
+- Replace automated testing or code review.
+- Perform a complete security audit.
+- Guarantee that every defect or requirement will be identified.
+
+Developers should independently review consequential changes and validate behavior in their own environments.
 
 ## License
 
-Clarivo is available under the MIT License. See [`LICENSE`](LICENSE).
+Clarivo is open source and available under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+**Clarivo**
+
+*Clarity before code.*
+
+Built to encourage better engineering decisions, one task at a time.
+
+[GitHub Repository](https://github.com/nihalmachhi/Clarivo)
+
+</div>
