@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/clarivo-mark.svg" width="68" height="68" alt="Clarivo geometric mark">
-</p>
-
 <h1 align="center">Clarivo</h1>
 <p align="center"><strong>Clarity before code.</strong><br>An engineering discipline skill for AI coding agents.</p>
 
