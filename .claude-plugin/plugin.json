@@ -1,0 +1,10 @@
+{
+  "name": "engineering-discipline",
+  "version": "1.0.0",
+  "description": "Clarivo: practical engineering discipline for coding agents, with calibrated clarification, repository investigation, and evidence-based verification.",
+  "author": {
+    "name": "Nihal Machhi"
+  },
+  "license": "MIT",
+  "keywords": ["engineering", "clarification", "code-quality", "verification"]
+}

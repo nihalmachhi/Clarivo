@@ -1,0 +1,19 @@
+{
+  "name": "clarivo",
+  "owner": {
+    "name": "Nihal Machhi"
+  },
+  "metadata": {
+    "description": "Clarity before code: engineering discipline for coding agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "engineering-discipline",
+      "source": ".",
+      "description": "Understand requirements, investigate before asking, and verify changes with evidence.",
+      "version": "1.0.0",
+      "category": "development"
+    }
+  ]
+}
