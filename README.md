@@ -89,39 +89,39 @@ These practices can improve an agent’s process, but they cannot guarantee that
 
 ### Authentication with missing requirements
 
-**Request**  
+**Request**<br>
 “Add login to the app.”
 
-**Clarivo-guided behavior**  
+**Clarivo-guided behavior**<br>
 The agent checks for identity flows, user models, dependencies, and session conventions. If the repository does not answer which identity provider and session behavior to use, it asks about those decisions before implementing them. It can inspect the surrounding account flow while you decide.
 
-**Why**  
+**Why**<br>
 Provider choice and session handling affect security and architecture. Guessing could produce a feature that works technically but does not meet your actual requirement.
 
 ---
 
 ### A small, clearly specified change
 
-**Request**  
+**Request**<br>
 “Add `GET /health`, returning HTTP 200 and `{"status":"ok"}`. Add a route test. Do not add dependencies.”
 
-**Clarivo-guided behavior**  
+**Clarivo-guided behavior**<br>
 The agent checks the existing route and test patterns, implements the stated behavior, runs the relevant test, and reports the result. It does not ask you to choose a handler variable name.
 
-**Why**  
+**Why**<br>
 The requirement is specific, and the remaining details are low risk or answerable from the repository.
 
 ---
 
 ### A potentially destructive data change
 
-**Request**  
+**Request**<br>
 “Remove inactive accounts from production.”
 
-**Clarivo-guided behavior**  
+**Clarivo-guided behavior**<br>
 The agent checks the schema and the project’s retention and migration practices. If “inactive” and the deletion policy are not defined, it does not invent a cutoff or run a destructive operation. It explains what is missing and asks for the definition and approved safety plan.
 
-**Why**  
+**Why**<br>
 A mistaken interpretation could permanently remove customer data.
 
 More examples are in [`examples/`](examples/). The ten-scenario manual evaluation set is in [`tests/evaluation.md`](tests/evaluation.md).
