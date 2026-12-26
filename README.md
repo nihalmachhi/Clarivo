@@ -2,6 +2,13 @@
 
 **Clarity before code.**
 
+## Install with Claude Code CLI
+
+```sh
+claude plugin marketplace add nihalmachhi/Clarivo
+claude plugin install engineering-discipline@clarivo --scope user
+```
+
 Clarivo is an engineering discipline skill for AI coding agents. It gives Claude Code a repeatable way to understand a task, inspect the project, handle uncertainty, make proportionate changes, and report what it actually verified.
 
 Clarivo is not a code generator, a software testing product, or a promise that an agent will always make the right decision. It is a set of practical instructions intended to improve the quality of the agent’s decisions while it works in your codebase.
